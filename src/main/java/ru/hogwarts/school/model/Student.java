@@ -24,6 +24,12 @@ public class Student {
         this.age = age;
     }
 
+    @OneToOne(mappedBy = "student")
+    private Avatar avatar;
+
+    public Avatar getAvatar() { return avatar; }
+    public void setAvatar(Avatar avatar) { this.avatar = avatar; }
+
     public Long getId() {
         return id;
     }
