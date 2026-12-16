@@ -55,12 +55,7 @@ public class FacultyController {
         return ResponseEntity.ok(deleted);
     }
 
-    @GetMapping("/filter")
-    public List<FacultyDto> getFacultiesByColor(@RequestParam String color) {
-        return facultyService.findByColor(color);
-    }
-
-    @GetMapping("/search")
+    @GetMapping("search")
     public List<FacultyDto> searchFaculty(@RequestParam String search) {
         return facultyService.findByNameOrColor(search);
     }

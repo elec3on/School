@@ -4,7 +4,6 @@ public class StudentDto {
     private Long id;
     private String name;
     private int age;
-    // факультет отдаём тоже DTO, чтобы не тянуть всю сущность Faculty
     private FacultyDto faculty;
 
     public StudentDto() {}
