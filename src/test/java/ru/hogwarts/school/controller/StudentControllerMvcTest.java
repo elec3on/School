@@ -22,7 +22,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(controllers = StudentController.class)
-public class StudentControllerTest {
+public class StudentControllerMvcTest {
 
     @Autowired
     private MockMvc mockMvc;
