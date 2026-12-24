@@ -84,10 +84,11 @@ public class FacultyControllerMvcTest {
                 facultyDto("КрасныйФак", "red")
         ));
 
-        mockMvc.perform(get("/faculty").param("search", "red"))
+        mockMvc.perform(get("/faculty/search/red"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].color").value("red"));
+
     }
 
     // 5. PUT /faculty

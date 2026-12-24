@@ -55,9 +55,9 @@ public class FacultyController {
         return ResponseEntity.ok(deleted);
     }
 
-    @GetMapping("search")
-    public List<FacultyDto> searchFaculty(@RequestParam String search) {
-        return facultyService.findByNameOrColor(search);
+    @GetMapping("/search/{search}")
+    public ResponseEntity<List<FacultyDto>> findByNameOrColor(@PathVariable String search) {
+        return ResponseEntity.ok(facultyService.findByNameOrColor(search));
     }
 
     @GetMapping("{id}/students")

@@ -101,7 +101,7 @@ public class FacultyControllerIT {
         createFaculty("Пуффендуй", "yellow");
 
         ResponseEntity<FacultyDto[]> response =
-                restTemplate.getForEntity(url("?search=гриффиндор"), FacultyDto[].class);
+                restTemplate.getForEntity(url("/search/{s}"), FacultyDto[].class, "гриффиндор");
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).isNotNull();
@@ -117,7 +117,7 @@ public class FacultyControllerIT {
         createFaculty("СинийФак", "blue");
 
         ResponseEntity<FacultyDto[]> response =
-                restTemplate.getForEntity(url("?search=red"), FacultyDto[].class);
+                restTemplate.getForEntity(url("/search={s}"), FacultyDto[].class, "red");
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).isNotNull();
