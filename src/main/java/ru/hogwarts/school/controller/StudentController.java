@@ -18,7 +18,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("student")
+@RequestMapping("/student")
 public class StudentController {
 
     private final StudentService studentService;
@@ -27,7 +27,7 @@ public class StudentController {
         this.studentService = studentService;
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<StudentDto> getStudent(@PathVariable long id) {
         StudentDto studentDto = studentService.findStudentDto(id);
         if (studentDto == null) {
@@ -42,7 +42,7 @@ public class StudentController {
         return ResponseEntity.ok(created);
     }
 
-    @GetMapping("{id}/faculty")
+    @GetMapping("/{id}/faculty")
     public ResponseEntity<FacultyDto> getStudentFaculty(@PathVariable long id) {
         StudentDto studentDto = studentService.findStudentDto(id);
         if (studentDto == null || studentDto.getFaculty() == null) {
@@ -51,14 +51,13 @@ public class StudentController {
         return ResponseEntity.ok(studentDto.getFaculty());
     }
 
-    @GetMapping("age-between")
+    @GetMapping("/age-between")
     public ResponseEntity<List<StudentDto>> getStudentsByAgeBetween(
             @RequestParam int min,
             @RequestParam int max) {
         return ResponseEntity.ok(studentService.findByAgeBetween(min, max));
     }
 
-    // age теперь Integer: это позволяет Spring корректно обработать отсутствие параметра
     @GetMapping
     public ResponseEntity<List<StudentDto>> findStudents(@RequestParam(required = false) Integer age) {
         if (age != null && age > 0) {
@@ -77,7 +76,7 @@ public class StudentController {
         return ResponseEntity.ok(updated);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<StudentDto> deleteStudent(@PathVariable long id) {
         StudentDto deleted = studentService.deleteStudent(id);
         if (deleted == null) {
@@ -86,17 +85,20 @@ public class StudentController {
         return ResponseEntity.ok(deleted);
     }
 
-    @PostMapping(value = "{id}/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/{id}/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<String> uploadAvatar(@PathVariable Long id, @RequestParam MultipartFile avatar) throws IOException {
         if (avatar.getSize() > 1024 * 300) {
             return ResponseEntity.badRequest().body("Файл слишком большой");
         }
-
-        studentService.uploadAvatar(id, avatar);
+        try {
+            studentService.uploadAvatar(id, avatar);
+        } catch (IOException e) {
+            return ResponseEntity.internalServerError().build();
+        }
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping(value = "{id}/avatar/preview")
+    @GetMapping(value = "/{id}/avatar/preview")
     public ResponseEntity<byte[]> downloadAvatar(@PathVariable Long id) {
         Avatar avatar;
         try {
@@ -114,4 +116,20 @@ public class StudentController {
                 .headers(headers)
                 .body(avatar.getData());
     }
+
+    @GetMapping("/count")
+    public ResponseEntity<Integer> getCount() {
+        return ResponseEntity.ok(studentService.getAllStudentsCount());
+    }
+
+    @GetMapping("/average-age")
+    public ResponseEntity<Double> getAverageAge() {
+        return ResponseEntity.ok(studentService.getAverageAge());
+    }
+
+    @GetMapping("/last-five")
+    public ResponseEntity<List<StudentDto>> getLastFiveStudents() {
+        return ResponseEntity.ok(studentService.getLastFiveStudents());
+    }
+
 }

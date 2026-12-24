@@ -136,4 +136,18 @@ public class StudentService {
 
         return new StudentDto(student.getId(), student.getName(), student.getAge(), facultyDto);
     }
+
+    public Integer getAllStudentsCount() {
+        return studentRepository.getAllStudentsCount();
+    }
+
+    public Double getAverageAge() {
+        return studentRepository.getAverageAge();
+    }
+
+    public List<StudentDto> getLastFiveStudents() {
+        return studentRepository.getLastFiveStudents().stream()
+                .map(this::toDto)   // твой существующий маппер Student -> StudentDto
+                .toList();
+    }
 }
