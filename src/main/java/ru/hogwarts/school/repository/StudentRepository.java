@@ -12,7 +12,7 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     List<Student> findByAgeBetween(int min, int max);
 
     @Query(value = "SELECT COUNT(*) FROM student", nativeQuery = true)
-    Integer getAllStudentsCount();
+    Long getAllStudentsCount();
 
     @Query(value = "SELECT COALESCE(AVG(age), 0.0) FROM student", nativeQuery = true)
     Double getAverageAge();

@@ -118,7 +118,7 @@ public class StudentController {
     }
 
     @GetMapping("/count")
-    public ResponseEntity<Integer> getCount() {
+    public ResponseEntity<Long> getCount() {
         return ResponseEntity.ok(studentService.getAllStudentsCount());
     }
 

@@ -137,7 +137,7 @@ public class StudentService {
         return new StudentDto(student.getId(), student.getName(), student.getAge(), facultyDto);
     }
 
-    public Integer getAllStudentsCount() {
+    public Long getAllStudentsCount() {
         return studentRepository.getAllStudentsCount();
     }
 
