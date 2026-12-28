@@ -10,7 +10,7 @@ import ru.hogwarts.school.service.FacultyService;
 import java.util.List;
 
 @RestController
-@RequestMapping("faculty")
+@RequestMapping("/faculty")
 public class FacultyController {
     private final FacultyService facultyService;
 
@@ -23,7 +23,7 @@ public class FacultyController {
         return facultyService.createFaculty(faculty);
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<FacultyDto> getFaculty(@PathVariable long id) {
         FacultyDto facultyDto = facultyService.findFaculty(id);
         if (facultyDto == null) {
@@ -46,7 +46,7 @@ public class FacultyController {
         return ResponseEntity.ok(edited);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<FacultyDto> deleteFaculty(@PathVariable long id) {
         FacultyDto deleted = facultyService.deleteFaculty(id);
         if (deleted == null) {
@@ -60,7 +60,7 @@ public class FacultyController {
         return ResponseEntity.ok(facultyService.findByNameOrColor(search));
     }
 
-    @GetMapping("{id}/students")
+    @GetMapping("/{id}/students")
     public List<StudentDto> getFacultyStudents(@PathVariable long id) {
         return facultyService.getStudentsByFaculty(id);
     }

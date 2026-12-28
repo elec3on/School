@@ -1,5 +1,7 @@
 package ru.hogwarts.school.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 import java.util.Arrays;
@@ -15,10 +17,13 @@ public class Avatar {
     private String filePath, mediaType;
     private long fileSize;
 
+    @JsonIgnore
     @Lob
     private byte[] data;
 
-    @OneToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "student_id")
+    @JsonIgnoreProperties("avatar")
     private Student student;
 
     public Avatar() {
